@@ -95,29 +95,33 @@
             height: 70px;
         }
 
-        /* Seasonal decoration: remove this block and the hat SVG after Christmas. */
+        /* New Year fireworks */
         .logo-container { position: relative; }
-        .christmas-hat {
+        .new-year-fireworks {
             position: absolute;
             z-index: 1;
-            width: 38px;
+            width: 60px;
             height: auto;
-            top: -12px;
-            right: -9px;
+            top: -8px;
+            right: -19px;
             pointer-events: none;
-            transform: rotate(28deg);
-            transform-origin: 50% 90%;
-            animation: hat-drop 1.3s cubic-bezier(.2, .65, .3, 1) both;
+            overflow: visible;
         }
-        @keyframes hat-drop {
-            0% { opacity: 0; transform: translateY(-90px) rotate(-15deg); }
-            15% { opacity: 1; }
-            65% { transform: translateY(0) rotate(28deg); }
-            80% { transform: translateY(-6px) rotate(23deg); }
-            100% { opacity: 1; transform: translateY(0) rotate(28deg); }
+        .firework-burst {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: firework-burst 1.3s ease-out both;
+        }
+        .firework-burst--second { animation-delay: .35s; }
+        .firework-burst--third { animation-delay: .7s; }
+        @keyframes firework-burst {
+            0% { opacity: 0; transform: scale(.1); }
+            20% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; transform: scale(1.15); }
         }
         @media (prefers-reduced-motion: reduce) {
-            .christmas-hat { animation: none; }
+            .firework-burst { animation: none; }
         }
 
         .logo-img {
@@ -215,14 +219,12 @@
             align-items: center;
         }
 
-        /* After Christmas, restore streetViewMain.png with inset: 0, no rotation, and background-position: center 25%. */
         .hero-bg {
             position: absolute;
-            inset: -5%;
-            rotate: 2deg;
-            background-image: url('locationPhotos/storefront-hero.jpg');
+            inset: 0;
+            background-image: url('locationPhotos/streetViewMain.png');
             background-size: cover;
-            background-position: center 55%;
+            background-position: center 25%;
             animation: kenBurns 8s ease-out forwards;
             z-index: 0;
         }
@@ -1579,10 +1581,16 @@
         <nav class="nav-container">
             <a href="#home" class="logo-container">
                 <img src="logos/logo3.png" alt="Laredo Optical Co." class="logo-img">
-                <svg class="christmas-hat" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
-                    <path d="M10 34C15 24 22 5 37 5c9 0 15 6 17 14-6-4-11-4-15-2 6 5 9 11 11 17Z" fill="#ae2835" stroke="#7d1d2a" stroke-width="1.5" stroke-linejoin="round"/>
-                    <circle cx="55" cy="19" r="6" fill="#fffdf7" stroke="#e8dfd2" stroke-width="1.5"/>
-                    <rect x="8" y="31" width="45" height="11" rx="5.5" fill="#fffdf7" stroke="#e8dfd2" stroke-width="1.5"/>
+                <svg class="new-year-fireworks" viewBox="0 0 80 50" aria-hidden="true" focusable="false">
+                    <g class="firework-burst" fill="none" stroke="#b18a43" stroke-width="2" stroke-linecap="round">
+                        <path d="M22 5v5m0 14v5M10 17h5m14 0h5M13.5 8.5l3.5 3.5m10 10 3.5 3.5m0-17L27 12M17 22l-3.5 3.5"/>
+                    </g>
+                    <g class="firework-burst firework-burst--second" fill="none" stroke="#d6ad54" stroke-width="2" stroke-linecap="round">
+                        <path d="M56 8v4m0 12v4M46 18h4m12 0h4M49 11l3 3m8 8 3 3m0-14-3 3m-8 8-3 3"/>
+                    </g>
+                    <g class="firework-burst firework-burst--third" fill="none" stroke="#b18a43" stroke-width="1.8" stroke-linecap="round">
+                        <path d="M40 27v3m0 10v3m-8-8h3m10 0h3m-14-6 2.5 2.5m7 7L46 41m0-12-2.5 2.5m-7 7L34 41"/>
+                    </g>
                 </svg>
             </a>
 
